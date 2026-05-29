@@ -65,9 +65,10 @@ body:hover .cursor { opacity: 1; }
 
 /* ===== CONTAINER ===== */
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 4rem;
+  padding: 0 2rem;
 }
 
 .section { padding: 100px 0; }
@@ -247,6 +248,7 @@ body:hover .cursor { opacity: 1; }
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;   /* ← centres the container inside hero */
   position: relative;
   overflow: hidden;
   padding-top: 80px;
@@ -280,17 +282,21 @@ body:hover .cursor { opacity: 1; }
   bottom: -80px; left: -80px;
 }
 
+/* Hero uses the global .container — no override needed.
+   We only set flex behaviour for the children inside it. */
 .hero .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4rem;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 4rem;
+  /* width / max-width / margin / padding all come from .container */
 }
-.hero-content { flex: 1; }
+
+.hero-content {
+  flex: 1;
+  min-width: 0;   /* prevents flex child from overflowing */
+}
+
 .hero-tag {
   display: inline-flex;
   align-items: center;
@@ -417,6 +423,7 @@ body:hover .cursor { opacity: 1; }
   align-items: center;
   gap: 0.4rem;
   animation: float 4s ease-in-out infinite;
+  white-space: nowrap;
 }
 .badge-1 { top: 20px; right: -40px; animation-delay: 0s; }
 .badge-2 { bottom: 80px; right: -50px; animation-delay: 1.2s; }
@@ -509,6 +516,7 @@ body:hover .cursor { opacity: 1; }
   position: relative;
   overflow: hidden;
 }
+
 .edu-card::before {
   content: '';
   position: absolute;
@@ -585,7 +593,6 @@ body:hover .cursor { opacity: 1; }
 }
 
 .skills-bars { display: flex; flex-direction: column; gap: 1.5rem; }
-.bar-item {}
 .bar-label {
   display: flex;
   justify-content: space-between;
@@ -955,14 +962,37 @@ body:hover .cursor { opacity: 1; }
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
   .container { padding: 0 3rem; }
-  .hero .container { flex-direction: column; text-align: center; padding: 3rem 3rem 0; }
-  .hero-desc { margin: 0 auto 2.5rem; }
+
+  .hero .container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 3rem 0;   /* override only the padding here */
+  }
+
+  .hero-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centres tag, title, desc, buttons */
+  }
+
+  .hero-image {
+    order: -1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .image-frame { width: 280px; height: 340px; }
+  .hero-desc { margin: 0 auto 2.5rem; max-width: 500px; }
   .hero-actions { justify-content: center; }
   .hero-stats { justify-content: center; }
-  .hero-image { order: -1; }
-  .image-frame { width: 280px; height: 340px; }
   .badge-1 { right: -10px; }
   .badge-2 { right: -10px; }
+
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
@@ -972,7 +1002,19 @@ body:hover .cursor { opacity: 1; }
 
 @media (max-width: 768px) {
   .container { padding: 0 1.75rem; }
-  .hero .container { padding: 3rem 1.75rem 0; }
+
+  .hero .container {
+    padding: 3rem 1.75rem 0;
+    gap: 2.5rem;
+  }
+
+  .hero-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .image-frame { width: 240px; height: 295px; }
+
   .nav { padding: 1rem 1.75rem; }
   .nav-links, .nav-cta { display: none; }
   .menu-toggle { display: flex; }
@@ -989,7 +1031,9 @@ body:hover .cursor { opacity: 1; }
 
 @media (max-width: 480px) {
   .container { padding: 0 1.25rem; }
+  .hero .container { padding: 2rem 1.25rem 0; }
   .skills-grid { grid-template-columns: 1fr; }
   .hero-stats { gap: 1.25rem; }
   .footer-inner { flex-direction: column; text-align: center; }
+  .image-frame { width: 200px; height: 245px; }
 }
